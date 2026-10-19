@@ -17,7 +17,7 @@ export function OfferDetails({ slug, name, className = "" }: { slug: string; nam
         onClick={() => ref.current?.showModal()}
         className={`inline-flex items-center gap-1.5 text-xs font-semibold text-acc-text underline underline-offset-2 hover:opacity-80 ${className}`}
       >
-        <Info className="h-3.5 w-3.5" /> Click here for {name} offer details
+        <Info className="h-3.5 w-3.5" /> Disclaimer: Click here for details
       </button>
       <dialog
         ref={ref}
