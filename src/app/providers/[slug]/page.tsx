@@ -17,7 +17,7 @@ import { getProvider, pageProviders, providerTypeLabel } from "@/data/providers"
 import { typeLabels } from "@/data/internetTypes";
 import { providerThemes, themeVars, type PageTheme } from "@/data/themes";
 import { breadcrumbSchema, faqSchema, pageMeta, abs } from "@/lib/schema";
-import { img, site, trademarkDisclaimer } from "@/lib/site";
+import { getProviderPhone, img, site, trademarkDisclaimer } from "@/lib/site";
 
 export function generateStaticParams() {
   return pageProviders.map((p) => ({ slug: p.slug }));
@@ -51,8 +51,9 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
   const p = getProvider(slug);
   if (!p || p.callOnly) notFound();
   const theme = providerThemes[p.slug];
+  const phoneNumber = getProviderPhone(p.slug);
   const dark = theme.heroDark;
-
+  
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Internet Providers", path: "/internet-providers" },
@@ -85,10 +86,10 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
         />
       </section>
     ),
-    plans: <Plans p={p} theme={theme} />,
+    plans: <Plans p={p} theme={theme} phoneNumber={phoneNumber} />,
     features: <Features p={p} theme={theme} />,
     ratings: <Ratings p={p} />,
-    tv: <TvBlock p={p} />,
+    tv: <TvBlock p={p} phoneNumber={phoneNumber} />,
     faqs: (
       <section id="faqs" className="container-x scroll-mt-40 py-16 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
@@ -121,6 +122,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
 
       <ThemedHero
         theme={theme}
+        phoneNumber={phoneNumber}
         crumbs={crumbs}
         title={`${p.name} Internet Plans & Deals`}
         intro={p.intro}
@@ -155,7 +157,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
           <div key={id}>
             {sections[id]}
             {/* The long-form SEO guide always follows the plans. */}
-            {id === "plans" && <ProviderArticle name={p.name} article={articles[p.slug]} photos={[p.sideImage, p.heroImage]} />}
+            {id === "plans" && <ProviderArticle name={p.name} article={articles[p.slug]} photos={[p.sideImage, p.heroImage]} phoneNumber={phoneNumber} />}
           </div>
         ))}
 
@@ -168,7 +170,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ slug:
                 <p className="mt-3 text-white/75">Call now to check {p.name} plans and availability at your address.</p>
               </div>
               <div className="flex flex-col items-start gap-2 lg:items-end">
-                <CallButton variant={theme.invertCta || theme.acc === theme.ink ? "light" : "primary"} className="w-full !py-4 !text-base sm:w-auto" />
+                <CallButton variant={theme.invertCta || theme.acc === theme.ink ? "light" : "primary"} className="w-full !py-4 !text-base sm:w-auto" phoneNumber={phoneNumber}  />
                 <p className="text-xs text-white/60">Talk to a specialist. No obligation.</p>
               </div>
             </div>
