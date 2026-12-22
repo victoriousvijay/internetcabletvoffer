@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { providers } from "@/data/providers";
 import { CallButton } from "@/components/ui/CallButton";
+import { getProviderPhone } from "@/lib/site";
 import { providerThemes, typeThemes, themeVars } from "@/data/themes";
 
 /** Phone-only sticky action bar. Provider and internet-type pages get their own colors and actions. */
@@ -46,7 +47,7 @@ export function MobileCtaBar() {
             <Link href={left.href} className="btn btn-ghost flex-1 !px-3">
               {left.label}
             </Link>
-            <CallButton showNumber={false} className="flex-[1.4] !px-3" />
+            <CallButton phoneNumber={provider ? getProviderPhone(provider.slug) : undefined} showNumber={false} className="flex-[1.4] !px-3" />
           </div>
         </motion.div>
       )}
