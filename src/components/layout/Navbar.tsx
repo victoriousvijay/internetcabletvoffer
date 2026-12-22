@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ProviderLogo } from "@/components/ui/ProviderBadge";
-import { internetNav, phone } from "@/lib/site";
+import { internetNav, phone, getProviderPhone } from "@/lib/site";
 import { providers } from "@/data/providers";
 import { ProviderLink } from "@/components/ui/CallOffersLink";
 import { MobileMenu } from "./MobileMenu";
@@ -60,6 +60,8 @@ const itemV = { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 } };
 
 export function Navbar() {
   const pathname = usePathname();
+  const providerSlug = pathname.match(/^\/providers\/([^/]+)/)?.[1];
+  const currentPhone = providerSlug ? getProviderPhone(providerSlug) : phone;
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [menu, setMenu] = useState<MenuKey | null>(null);
@@ -171,8 +173,8 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <a
-              href={`tel:${phone.tel}`}
-              aria-label={`Call now: ${phone.display}`}
+              href={`tel:${currentPhone.tel}`}
+              aria-label={`Call now: ${currentPhone.display}`}
               className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-600 to-brand-800 px-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(29_67_216/0.8)] transition-transform duration-300 hover:-translate-y-0.5 sm:px-5"
             >
               <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/30 blur-sm transition-all duration-700 group-hover:left-[120%]" />
@@ -181,7 +183,7 @@ export function Navbar() {
                 <Phone className="relative h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
               </span>
               <span className="hidden sm:inline">Call Now</span>
-              <span className="hidden font-extrabold tabular-nums xl:inline">{phone.display}</span>
+              <span className="hidden font-extrabold tabular-nums xl:inline">{currentPhone.display}</span>
             </a>
             <button
               type="button"

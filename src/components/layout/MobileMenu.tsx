@@ -8,7 +8,7 @@ import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { CallButton } from "@/components/ui/CallButton";
 import { ProviderBadge } from "@/components/ui/ProviderBadge";
-import { internetNav, legalNav, resourceNav } from "@/lib/site";
+import { internetNav, legalNav, resourceNav, phone, getProviderPhone } from "@/lib/site";
 import { providers } from "@/data/providers";
 import { ProviderLink } from "@/components/ui/CallOffersLink";
 
@@ -18,6 +18,8 @@ const itemV = { hidden: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0, transit
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [section, setSection] = useState<string | null>(null);
   const pathname = usePathname();
+  const providerSlug = pathname.match(/^\/providers\/([^/]+)/)?.[1];
+  const currentPhone = providerSlug ? getProviderPhone(providerSlug) : phone;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -122,7 +124,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <CallButton className="w-full" />
+              <CallButton phoneNumber={currentPhone} className="w-full" />
             </motion.div>
           </motion.aside>
         </div>
