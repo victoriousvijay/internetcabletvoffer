@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2, Phone } from "lucide-react";
 import type { Article, ArticleSection } from "@/data/content";
-import { img, images, phone, site } from "@/lib/site";
+import { img, images, phone, site, type PhoneContact } from "@/lib/site";
 import { CallButton } from "@/components/ui/CallButton";
 
 /** Brand-neutral photos for text/image rows (no third-party logos or TV UIs). */
@@ -12,7 +12,8 @@ const pool = [images.homeOffice, images.friendsLaptops, images.laptopDesk, image
  * rows alternate "text + photo" / "photo + text", with some full-width text rows.
  * H3 sub-sections become side-by-side text columns; bullets are check lists.
  */
-export function ProviderArticle({ name, article, photos }: { name: string; article: Article; photos: string[] }) {
+export function ProviderArticle({ name, article, photos,phoneNumber, }: { name: string; article: Article; photos: string[]; phoneNumber?: PhoneContact; }) {
+  const selectedPhone = phoneNumber ?? phone;	
   // Skip photos that show third-party brands (gaming gear logos, TV UIs).
   const banned = [images.gaming, images.livingTv];
   const own = photos.filter((p) => !banned.includes(p));
@@ -63,10 +64,10 @@ export function ProviderArticle({ name, article, photos }: { name: string; artic
                         <Phone className="h-5 w-5 text-acc-text" /> Talk to a {name} specialist
                       </p>
                       <p className="mt-1 text-slate-600">
-                        Call {phone.display} to check availability and lock in today&apos;s {name} price.
+                        Call {selectedPhone.display} to check availability and lock in today&apos;s {name} price.
                       </p>
                     </div>
-                    <CallButton className="w-full shrink-0 sm:w-auto" />
+                    <CallButton phoneNumber={selectedPhone} className="w-full shrink-0 sm:w-auto" />
                   </aside>
                 )}
               </div>

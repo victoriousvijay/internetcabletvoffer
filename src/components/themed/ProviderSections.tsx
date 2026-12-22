@@ -2,7 +2,7 @@ import Image from "next/image";
 import { MapPinned, Router, ShieldCheck, Sparkles, Tv, Users } from "lucide-react";
 import type { Provider } from "@/data/providers";
 import type { PageTheme } from "@/data/themes";
-import { img, images, pricingDisclaimer } from "@/lib/site";
+import { img, images, pricingDisclaimer, type PhoneContact } from "@/lib/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CallButton } from "@/components/ui/CallButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -15,7 +15,7 @@ const featureIcons = [Sparkles, Router, ShieldCheck, Users];
 
 /* ---------------- Plans ---------------- */
 
-export function Plans({ p }: { p: Provider; theme?: PageTheme }) {
+export function Plans({ p, phoneNumber, }: { p: Provider; theme?: PageTheme; phoneNumber?: PhoneContact; }) {
   return (
     <section id="plans" className="scroll-mt-40 bg-gradient-to-b from-acc-soft to-white py-16 sm:py-24">
       <div className="container-x">
@@ -30,7 +30,7 @@ export function Plans({ p }: { p: Provider; theme?: PageTheme }) {
         <Stagger className="snap-row no-scrollbar -mx-4 mt-12 flex gap-5 overflow-x-auto px-4 pb-4 pt-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           {p.plans.map((pl) => (
             <StaggerItem key={pl.tier} className="w-[86%] shrink-0 sm:w-auto">
-              <PlanCard plan={pl} />
+              <PlanCard plan={pl} phoneNumber={phoneNumber} />
             </StaggerItem>
           ))}
         </Stagger>
@@ -146,7 +146,7 @@ export function Ratings({ p }: { p: Provider }) {
 
 /* ---------------- TV ---------------- */
 
-export function TvBlock({ p }: { p: Provider }) {
+export function TvBlock({ p,  phoneNumber }: { p: Provider;  phoneNumber?: PhoneContact; }) {
   return (
     <section id="tv" className="container-x scroll-mt-40 py-8 sm:py-12">
       <Reveal className="relative overflow-hidden rounded-[2rem] text-white" >
@@ -156,7 +156,7 @@ export function TvBlock({ p }: { p: Provider }) {
             <Tv className="h-8 w-8" style={{ color: "var(--acc-2)" }} />
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight">{p.tv.title}</h2>
             <p className="mt-4 leading-relaxed text-white/80">{p.tv.text}</p>
-            <CallButton className="mt-8" label="Call for TV + internet" />
+            <CallButton phoneNumber={phoneNumber} className="mt-8" label="Call for TV + internet" />
           </div>
           <div className="relative min-h-64">
             <Image src={img(p.slug === "optimum" ? images.cozyRoom : images.livingRoom, 1000)} alt={`${p.name} internet and TV entertainment setup`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
