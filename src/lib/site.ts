@@ -21,6 +21,24 @@ export const phone = {
   tel: `+1${phoneDisplay.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`,
 };
 
+export type PhoneContact = {
+  display: string;
+  tel: string;
+};
+
+const makePhone = (display: string): PhoneContact => ({
+  display,
+  tel: `+1${display.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`,
+});
+
+export const providerPhones: Record<string, PhoneContact> = {
+  spectrum: makePhone("+1 (866) 408-1646"),    
+  brightspeed: makePhone("+1 (866) 408-1648"),
+};
+
+export const getProviderPhone = (slug: string): PhoneContact =>
+  providerPhones[slug] ?? phone;
+
 export const pricingDisclaimer =
   "Prices and speeds shown are representative starting rates reviewed in September 2026. Offers often require autopay and paperless billing, exclude taxes and fees, and vary by address. Always confirm current pricing and availability with the provider before ordering.";
 
