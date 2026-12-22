@@ -3,6 +3,7 @@ import { Check, Flame, Home, Rocket, Satellite, ShieldCheck, Wifi, Zap } from "l
 import type { Plan } from "@/data/providerPlans";
 import { money } from "@/data/providerPlans";
 import { CallButton } from "@/components/ui/CallButton";
+import type { PhoneContact } from "@/lib/site";
 
 const icons = { shield: ShieldCheck, flame: Flame, bolt: Zap, rocket: Rocket, wifi: Wifi, satellite: Satellite, home: Home };
 
@@ -11,7 +12,7 @@ const icons = { shield: ShieldCheck, flame: Flame, bolt: Zap, rocket: Rocket, wi
  * big promo price, term, feature checklist and a Call Now button. Colors follow the page theme (--acc);
  * the popular plan gets a warm orange edge like an "online exclusive" offer.
  */
-export function PlanCard({ plan, logo }: { plan: Plan; logo?: { src: string; alt: string } }) {
+export function PlanCard({ plan, logo, phoneNumber, }: { plan: Plan; logo?: { src: string; alt: string }; phoneNumber?: PhoneContact; }) {
   const Icon = icons[plan.icon];
   const warm = plan.popular;
   return (
@@ -74,7 +75,7 @@ export function PlanCard({ plan, logo }: { plan: Plan; logo?: { src: string; alt
         </ul>
 
         <div className="mt-auto pt-7">
-          <CallButton showNumber={false} className="w-full" />
+          <CallButton  phoneNumber={phoneNumber} showNumber={false} className="w-full" />
         </div>
       </div>
     </div>
