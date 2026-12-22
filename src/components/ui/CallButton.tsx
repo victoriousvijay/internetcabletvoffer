@@ -1,5 +1,5 @@
 import { Phone } from "lucide-react";
-import { phone } from "@/lib/site";
+import { phone, type PhoneContact } from "@/lib/site";
 
 type Variant = "primary" | "light" | "outline-light";
 
@@ -15,20 +15,23 @@ export function CallButton({
   showNumber = true,
   label = "Call Now",
   className = "",
+  phoneNumber,
 }: {
   variant?: Variant;
   showNumber?: boolean;
   label?: string;
   className?: string;
+  phoneNumber?: PhoneContact;
 }) {
+  const selectedPhone = phoneNumber ?? phone;
   return (
-    <a href={`tel:${phone.tel}`} className={`btn group ${styles[variant]} ${className}`} aria-label={`${label}: ${phone.display}`}>
+    <a href={`tel:${selectedPhone.tel}`} className={`btn group ${styles[variant]} ${className}`} aria-label={`${label}: ${selectedPhone.display}`}>
       <span className="relative flex h-5 w-5 items-center justify-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-25" />
         <Phone className="relative h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
       </span>
       <span>{label}</span>
-      {showNumber && <span className="font-extrabold tabular-nums opacity-90">{phone.display}</span>}
+      {showNumber && <span className="font-extrabold tabular-nums opacity-90">{selectedPhone.display}</span>}
     </a>
   );
 }
