@@ -37,9 +37,9 @@ export const websiteSchema = {
   inLanguage: "en-US",
 };
 
-export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image?: string }) {
+export function pageMeta({ title, description, path, image,absoluteTitle = false, }: { title: string; description: string; path: string; image?: string; absoluteTitle?: boolean; }) {
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
